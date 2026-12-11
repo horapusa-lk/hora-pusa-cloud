@@ -11,7 +11,7 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -26,7 +26,7 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the images (no push)
         run: |
           docker build -t hora-pusa-cloud:ci ./web
@@ -38,7 +38,7 @@ jobs:
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: No private keys or obvious tokens committed
         run: |
           ! git grep -nIE -e 'BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY' -e 'gh[pous]_[A-Za-z0-9]{30,}' -e 'AKIA[0-9A-Z]{16}' -e 'tskey-[A-Za-z0-9-]{10,}' -- . ':!docs' ':!SECURITY.md'
