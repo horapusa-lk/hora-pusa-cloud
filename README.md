@@ -46,24 +46,23 @@ The bell lists problems found on your server, such as machines without a recent 
 ### And more
 <table>
   <tr>
-    <td width="33%" valign="top"><a href="docs/images/vm-summary.png"><img src="docs/images/thumbs/vm-summary.png" alt="Machine summary" width="100%"></a><br><sub><b>One machine</b> – graphs, tags, notes</sub></td>
-    <td width="33%" valign="top"><a href="docs/images/vm-snapshots.png"><img src="docs/images/thumbs/vm-snapshots.png" alt="Snapshots" width="100%"></a><br><sub><b>Snapshots</b> – manual and automatic</sub></td>
-    <td width="33%" valign="top"><a href="docs/images/storage.png"><img src="docs/images/thumbs/storage.png" alt="Storage and ISOs" width="100%"></a><br><sub><b>Storage &amp; ISOs</b> – download installers to the server</sub></td>
+    <td width="33%" valign="top"><a href="docs/images/vm-summary.png"><img src="docs/images/thumbs/vm-summary.png" alt="Machine summary" width="100%"></a><br><sub><b>One machine</b> – graphs, notes</sub></td>
+    <td width="33%" valign="top"><a href="docs/images/vm-snapshots.png"><img src="docs/images/thumbs/vm-snapshots.png" alt="Snapshots" width="100%"></a><br><sub><b>Snapshots</b> – auto and manual</sub></td>
+    <td width="33%" valign="top"><a href="docs/images/storage.png"><img src="docs/images/thumbs/storage.png" alt="Storage and ISOs" width="100%"></a><br><sub><b>Storage &amp; ISOs</b> – installers</sub></td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><a href="docs/images/search.png"><img src="docs/images/thumbs/search.png" alt="Ctrl+K search" width="100%"></a><br><sub><b>Ctrl+K search</b> – jump to any machine or page</sub></td>
+    <td width="33%" valign="top"><a href="docs/images/search.png"><img src="docs/images/thumbs/search.png" alt="Ctrl+K search" width="100%"></a><br><sub><b>Ctrl+K</b> – search anything</sub></td>
     <td width="33%" valign="top"><a href="docs/images/dashboard-light.png"><img src="docs/images/thumbs/dashboard-light.png" alt="Light theme dashboard" width="100%"></a><br><sub><b>Light theme</b> – dashboard</sub></td>
     <td width="33%" valign="top"><a href="docs/images/vm-list-light.png"><img src="docs/images/thumbs/vm-list-light.png" alt="Light theme machine list" width="100%"></a><br><sub><b>Light theme</b> – machines</sub></td>
   </tr>
 </table>
 
 ### On your phone
-<table>
-  <tr>
-    <td align="center" valign="top" width="50%"><a href="docs/images/mobile-vm-list.png"><img src="docs/images/mobile-vm-list.png" alt="Phone: machine list" width="260"></a><br><sub>Machines</sub></td>
-    <td align="center" valign="top" width="50%"><a href="docs/images/mobile-dashboard.png"><img src="docs/images/mobile-dashboard.png" alt="Phone: dashboard" width="260"></a><br><sub>Dashboard</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <a href="docs/images/mobile-vm-list.png"><img src="docs/images/mobile-vm-list.png" alt="Phone: machine list" width="260"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="docs/images/mobile-dashboard.png"><img src="docs/images/mobile-dashboard.png" alt="Phone: dashboard" width="260"></a>
+</p>
 
 ## What you get
 
