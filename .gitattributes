@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+
+# keep GitHub's language bar honest
+web/public/novnc/** linguist-vendored
+web/package-lock.json linguist-generated
+docs/** linguist-documentation

@@ -1,5 +1,10 @@
 # Hora Pusa Cloud
 
+[![CI](https://github.com/horapusa-lk/hora-pusa-cloud/actions/workflows/ci.yml/badge.svg)](https://github.com/horapusa-lk/hora-pusa-cloud/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/horapusa-lk/hora-pusa-cloud)](https://github.com/horapusa-lk/hora-pusa-cloud/releases)
+[![Docker pulls](https://img.shields.io/docker/pulls/horapusa/hora-pusa-cloud)](https://hub.docker.com/r/horapusa/hora-pusa-cloud)
+
 **A friendly, self-hosted web console for your own Proxmox VE server.** Create a Windows or Linux VM in a few clicks,
 share the server with other people (each with their own permissions and limits), and get told when something goes wrong.
 It runs as two small Docker containers next to your Proxmox host and talks to it through the normal Proxmox API.
@@ -117,7 +122,7 @@ For anything beyond your own computer, read [docs/DEPLOYMENT.md](docs/DEPLOYMENT
 * [Architecture](docs/ARCHITECTURE.md) – how it works, where the data lives, how permissions are enforced
 * [Public access relay](docs/RELAY.md) – optional public SSH/RDP ports through a small VPS
 * [HP iLO 3](docs/ILO.md) – optional hardware page and its legacy-TLS bridge
-* [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
+* [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Security in one paragraph
 
