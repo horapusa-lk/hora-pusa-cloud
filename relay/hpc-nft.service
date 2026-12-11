@@ -1,0 +1,13 @@
+[Unit]
+Description=Hora Pusa port forwards (nftables table ip hpc)
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'test -f /etc/hpc/hpc.nft && /usr/sbin/nft -f /etc/hpc/hpc.nft || true'
+ExecStop=/bin/sh -c '/usr/sbin/nft delete table ip hpc 2>/dev/null || true'
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+# Build the images from this checkout instead of pulling them:
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+services:
+  web:
+    build: ./web
+  ilo-gateway:
+    build: ./ilo-gateway

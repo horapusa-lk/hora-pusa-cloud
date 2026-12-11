@@ -1,0 +1,13 @@
+[Unit]
+Description=Hora Pusa forwards on the Tailscale address (nftables table ip hpc_ts)
+After=tailscaled.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c '/usr/sbin/sysctl -qw net.ipv4.conf.tailscale0.forwarding=1; test -f /etc/hpc-ts.nft && /usr/sbin/nft -f /etc/hpc-ts.nft || true'
+ExecStop=/bin/sh -c '/usr/sbin/nft delete table ip hpc_ts 2>/dev/null || true'
+
+[Install]
+WantedBy=multi-user.target

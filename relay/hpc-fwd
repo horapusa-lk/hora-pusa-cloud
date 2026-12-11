@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""hpc-fwd - applies the public-port -> VM forwards on the public-port relay.
+
+Runs as root (via sudo) and only ever touches its own nftables table `ip hpc`.
+  hpc-fwd sync     reads desired rules on stdin ("<tcp|udp> <public port> <vm ip> <vm port>" per line),
+                   validates them, loads them atomically and saves them for the next boot
+  hpc-fwd ports    prints the TCP/UDP ports that are in use on this machine ("tcp 22")
+  hpc-fwd status   prints the number of active rules and the WireGuard handshake age
+"""
+import ipaddress, json, re, subprocess, sys, os, tempfile
+
+LO, HI = 1024, 32767                       # public port range handed out to users
+MAX_RULES = 2000
+DIR = '/etc/hpc'
+CONF = os.path.join(DIR, 'hpc.conf')
+
+
+def load_conf():
+    """/etc/hpc/hpc.conf (JSON): {"allowed": "192.168.1.0/24", "deny": ["192.168.1.1", "192.168.1.10"]}
+    allowed = the LAN that VMs live on; deny = router, Proxmox host, iLO… addresses that must never be reachable from outside."""
+    try:
+        c = json.load(open(CONF))
+        return ipaddress.ip_network(c['allowed']), {str(ipaddress.ip_address(x)) for x in c.get('deny', [])}
+    except Exception as e:
+        sys.exit(f'hpc-fwd: cannot read {CONF} ({e}). See docs/RELAY.md.')
+
+
+ALLOWED, DENY = load_conf()
+NFT = '/usr/sbin/nft'
+
+
+def listening():
+    out = subprocess.run(['/usr/bin/ss', '-H', '-tuln'], capture_output=True, text=True).stdout
+    res = set()
+    for l in out.splitlines():
+        p = l.split()
+        if len(p) >= 5:
+            m = re.search(r':(\d+)$', p[4])
+            if m:
+                res.add((p[0], int(m.group(1))))
+    return res
+
+
+def parse(text):
+    rules, seen = [], set()
+    busy = {(p, n) for p, n in listening()}
+    for ln, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line:
+            continue
+        f = line.split()
+        if len(f) != 4:
+            raise SystemExit(f'line {ln}: expected 4 fields')
+        proto, pub, ip, port = f
+        if proto not in ('tcp', 'udp'):
+            raise SystemExit(f'line {ln}: bad protocol')
+        if not (pub.isdigit() and port.isdigit()):
+            raise SystemExit(f'line {ln}: bad port')
+        pub, port = int(pub), int(port)
+        if not LO <= pub <= HI:
+            raise SystemExit(f'line {ln}: public port outside {LO}-{HI}')
+        if not 1 <= port <= 65535:
+            raise SystemExit(f'line {ln}: bad target port')
+        try:
+            a = ipaddress.IPv4Address(ip)
+        except ValueError:
+            raise SystemExit(f'line {ln}: bad address')
+        if a not in ALLOWED or ip in DENY or ip.endswith('.0') or ip.endswith('.255'):
+            raise SystemExit(f'line {ln}: target address not allowed')
+        if (proto, pub) in busy:
+            raise SystemExit(f'line {ln}: {proto}/{pub} is used by a service on the relay')
+        if (proto, pub) in seen:
+            raise SystemExit(f'line {ln}: duplicate {proto}/{pub}')
+        seen.add((proto, pub))
+        rules.append((proto, pub, ip, port))
+    if len(rules) > MAX_RULES:
+        raise SystemExit('too many rules')
+    return rules
+
+
+def render(rules):
+    dn = '\n'.join(f'    {p} dport {pub} dnat to {ip}:{port}' for p, pub, ip, port in rules)
+    return f'''table ip hpc
+delete table ip hpc
+table ip hpc {{
+  set flood {{ type ipv4_addr; flags dynamic,timeout; timeout 10m; size 65535; }}
+  chain hpc_pre {{
+    type nat hook prerouting priority dstnat; policy accept;
+{dn}
+  }}
+  chain hpc_post {{
+    type nat hook postrouting priority srcnat; policy accept;
+    oifname "wg0" masquerade
+  }}
+  chain hpc_fwd {{
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    iifname != "wg0" oifname "wg0" ct status dnat ct state new add @flood {{ ip saddr limit rate over 60/minute burst 40 packets }} drop
+    iifname != "wg0" oifname "wg0" ct status dnat accept
+  }}
+}}
+'''
+
+
+def sync():
+    import fcntl
+    os.makedirs(DIR, exist_ok=True)
+    lock = open(f'{DIR}/lock', 'w')
+    fcntl.flock(lock, fcntl.LOCK_EX)          # one sync at a time
+    rules = parse(sys.stdin.read())
+    conf = render(rules)
+    os.makedirs(DIR, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=DIR)
+    with os.fdopen(fd, 'w') as fh:
+        fh.write(conf)
+    r = subprocess.run([NFT, '-c', '-f', tmp], capture_output=True, text=True)   # dry run first
+    if r.returncode:
+        os.unlink(tmp)
+        raise SystemExit('nft rejected the rules: ' + r.stderr.strip())
+    r = subprocess.run([NFT, '-f', tmp], capture_output=True, text=True)
+    if r.returncode:
+        os.unlink(tmp)
+        raise SystemExit('nft failed: ' + r.stderr.strip())
+    os.replace(tmp, f'{DIR}/hpc.nft')
+    print(f'ok {len(rules)}')
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+    if cmd == 'sync':
+        sync()
+    elif cmd == 'ports':
+        for p, n in sorted(listening()):
+            print(p, n)
+    elif cmd == 'status':
+        r = subprocess.run([NFT, '-j', 'list', 'chain', 'ip', 'hpc', 'hpc_pre'], capture_output=True, text=True)
+        n = r.stdout.count('"dnat"') if r.returncode == 0 else -1
+        h = subprocess.run(['/usr/bin/wg', 'show', 'wg0', 'latest-handshakes'], capture_output=True, text=True).stdout.split()
+        import time
+        age = int(time.time()) - int(h[1]) if len(h) > 1 and h[1] != '0' else -1
+        print(f'rules {n} handshake_age {age}')
+    else:
+        raise SystemExit('usage: hpc-fwd sync|ports|status')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,57 @@
+{
+  "name": "hora-pusa-cloud",
+  "version": "1.0.0",
+  "description": "Self-hosted web console for Proxmox VE: create and manage VMs and containers, share the server with other people, get alerts.",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/horapusa-lk/hora-pusa-cloud.git"
+  },
+  "homepage": "https://github.com/horapusa-lk/hora-pusa-cloud#readme",
+  "bugs": {
+    "url": "https://github.com/horapusa-lk/hora-pusa-cloud/issues"
+  },
+  "keywords": [
+    "proxmox",
+    "proxmox-ve",
+    "self-hosted",
+    "homelab",
+    "virtualization",
+    "nextjs",
+    "docker"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@novnc/novnc": "^1.7.0",
+    "@simplewebauthn/browser": "^14.0.0",
+    "@simplewebauthn/server": "^14.0.3",
+    "clsx": "^2.1.1",
+    "fast-xml-parser": "^5.11.2",
+    "jose": "^6.2.13",
+    "lucide-react": "^1.62.0",
+    "next": "^15.5.28",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.10.1",
+    "ssh2": "^1.17.0",
+    "swr": "^2.5.1",
+    "undici": "^8.12.3",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ssh2": "^1.15.6",
+    "@types/ws": "^8.18.2",
+    "autoprefixer": "^10.6.2",
+    "postcss": "^8.5.32",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
+  }
+}

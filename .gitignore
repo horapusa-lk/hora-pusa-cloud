@@ -1,0 +1,21 @@
+# secrets and local state – never commit
+.env
+.env.*
+!.env.example
+data/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# dependencies and build output
+node_modules/
+.next/
+out/
+coverage/
+
+# logs, editors, OS
+*.log
+.DS_Store
+.vscode/
+.idea/

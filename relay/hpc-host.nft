@@ -1,0 +1,21 @@
+# Proxmox host side of the relay tunnel: only lets the relay reach VM addresses on vmbr0.
+# EDIT the address list below: put your router, your Proxmox host and (if any) your iLO there, and the tunnel subnet in 'post'.
+table ip hpc
+delete table ip hpc
+table ip hpc {
+  chain input {
+    type filter hook input priority filter; policy accept;
+    iifname "wg0" ct state established,related accept
+    iifname "wg0" icmp type echo-request accept
+    iifname "wg0" drop
+  }
+  chain forward {
+    type filter hook forward priority filter; policy accept;
+    iifname "wg0" oifname != "vmbr0" drop
+    iifname "wg0" ip daddr { 192.168.1.1, 192.168.1.10 } drop   # EDIT: your router, Proxmox host, iLO…
+  }
+  chain post {
+    type nat hook postrouting priority srcnat; policy accept;
+    ip saddr 10.77.0.0/24 oifname "vmbr0" masquerade
+  }
+}

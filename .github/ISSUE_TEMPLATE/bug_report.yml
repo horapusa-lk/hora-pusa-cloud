@@ -1,0 +1,27 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead? Remove passwords, tokens and public IPs from anything you paste.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version / image tag
+      placeholder: 1.0.0
+  - type: input
+    id: pve
+    attributes:
+      label: Proxmox VE version
+      placeholder: 9.1
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "`docker compose logs web` and any message shown in the UI"
+      render: shell

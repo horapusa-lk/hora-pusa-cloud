@@ -1,0 +1,38 @@
+# Hora Pusa Cloud – runs the pre-built images from Docker Hub.
+#   cp .env.example .env   # fill it in
+#   mkdir -p data          # must be writable by PUID:PGID from .env
+#   docker compose up -d
+# The optional iLO bridge (HP ProLiant iLO 3 only) starts with:  docker compose --profile ilo up -d
+# To build the images from source instead, add the build file:  docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+name: hora-pusa-cloud
+
+services:
+  web:
+    image: __DOCKERHUB_NS__/hora-pusa-cloud:${HPC_TAG:-latest}
+    container_name: hora-pusa-cloud-web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PVE_SSH_KEY: /run/secrets/pve_ssh_key
+      ILO_GATEWAY: http://ilo-gateway:8080
+      DATA_DIR: /data
+      # Proxmox uses a self-signed certificate by default. Remove this line if yours is signed by a trusted CA.
+      NODE_TLS_REJECT_UNAUTHORIZED: "0"
+    # a normal user id, so it can read the mounted (0600) SSH key and write ./data
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${APP_PORT:-3000}:3000"
+    volumes:
+      - ./data:/data
+      - ${PVE_SSH_KEY_FILE:-~/.ssh/id_ed25519}:/run/secrets/pve_ssh_key:ro
+
+  # HP iLO 3 firmware 1.94 only speaks TLS 1.0/1.1 + RC4/3DES. This tiny bridge (old OpenSSL) is the only place
+  # that legacy crypto is used; it is not published outside the compose network. Skip it if you have no iLO.
+  ilo-gateway:
+    image: __DOCKERHUB_NS__/hora-pusa-cloud-ilo-gateway:${HPC_TAG:-latest}
+    container_name: hora-pusa-cloud-ilo-gw
+    profiles: ["ilo"]
+    restart: unless-stopped
+    environment:
+      ILO_HOST: ${ILO_HOST:-}
+      ILO_PORT: ${ILO_PORT:-443}

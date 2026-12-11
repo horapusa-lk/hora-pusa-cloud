@@ -1,0 +1,6 @@
+#!/bin/sh
+# SSH forced command for the app's key: only these three commands are possible.
+case "$SSH_ORIGINAL_COMMAND" in
+  sync|ports|status) exec sudo -n /usr/local/sbin/hpc-fwd "$SSH_ORIGINAL_COMMAND" ;;
+  *) echo "not allowed" >&2; exit 2 ;;
+esac
