@@ -13,12 +13,12 @@ body:
     id: version
     attributes:
       label: App version / image tag
-      placeholder: 1.0.0
+      placeholder: "1.0.0"
   - type: input
     id: pve
     attributes:
       label: Proxmox VE version
-      placeholder: 9.1
+      placeholder: "9.1"
   - type: textarea
     id: logs
     attributes:
