@@ -18,7 +18,15 @@ It runs as two small Docker containers next to your Proxmox host and talks to it
 | **Protect your data** | Backup coverage table, job editor with retention, run-now, protect-from-pruning, and **automatic snapshots** that keep only the newest N. |
 | **Optional extras** | HP iLO 3 hardware page (power, sensors, event log) and a WireGuard relay that gives every VM a public SSH/RDP port when your server has no public IP. |
 
-## Quick start (5 minutes)
+## New to Proxmox or Docker?
+
+Start with the **[beginner's guide](docs/GETTING-STARTED.md)** – it explains every step, from installing Docker to creating your first VM.
+Stuck on a word? See the [glossary](docs/GLOSSARY.md). Looking for a button? See the [user guide](docs/USER-GUIDE.md).
+
+**In one sentence:** [Proxmox VE](https://www.proxmox.com/en/proxmox-virtual-environment/overview) is free software that turns one computer into many virtual computers ("VMs");
+Hora Pusa Cloud is a simpler web page for creating and managing them, and for letting other people use your server safely.
+
+## Quick start (5 minutes, for people who know Docker)
 
 You need a Proxmox VE server (developed and tested on 9.x; 8.x is untested), and a machine with Docker and Docker Compose that can reach it (the Proxmox host itself works).
 
@@ -44,6 +52,8 @@ For anything beyond your own computer, read [docs/DEPLOYMENT.md](docs/DEPLOYMENT
 
 ## Documentation
 
+* **[Getting started – step by step for beginners](docs/GETTING-STARTED.md)**
+* [User guide – every page and common tasks](docs/USER-GUIDE.md) · [Glossary](docs/GLOSSARY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 * [Proxmox setup](docs/PROXMOX-SETUP.md) – API token, privileges, SSH key
 * [Configuration](docs/CONFIGURATION.md) – every environment variable
 * [Deployment](docs/DEPLOYMENT.md) – HTTPS, reverse proxy / tunnel, updates, backups of the app's data
