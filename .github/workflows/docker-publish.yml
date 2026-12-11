@@ -40,7 +40,7 @@ jobs:
           [ "${GITHUB_REF_TYPE}" = tag ] || v=dev
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - if: steps.cfg.outputs.ok == 'true'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./web
           push: true
@@ -48,7 +48,7 @@ jobs:
             ${{ vars.DOCKERHUB_NAMESPACE }}/hora-pusa-cloud:${{ steps.meta.outputs.version }}
             ${{ vars.DOCKERHUB_NAMESPACE }}/hora-pusa-cloud:latest
       - if: steps.cfg.outputs.ok == 'true'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./ilo-gateway
           push: true
