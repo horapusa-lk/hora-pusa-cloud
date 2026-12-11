@@ -11,20 +11,57 @@ It runs as two small Docker containers next to your Proxmox host and talks to it
 
 ## Screenshots
 
-<sub>All screenshots show made-up demo data from the built-in [demo server](tools/demo-pve/README.md). Dark and light themes, and phones, are supported.</sub>
+<sub>All screenshots show made-up demo data from the built-in [demo server](tools/demo-pve/README.md). Click any picture to see it full size.</sub>
 
-| | |
-| --- | --- |
-| **Create a machine** – pick an OS card and a size<br>![Create a machine](docs/images/create-vm.png) | **Your machines** – start, stop, console, bulk actions<br>![VM list](docs/images/vm-list.png) |
-| **One machine** – graphs, tags, notes, public access<br>![VM summary](docs/images/vm-summary.png) | **Hardware** – resize, add disks, network cards<br>![Hardware](docs/images/vm-hardware-disks.png) |
-| **Backups** – coverage, schedules, retention<br>![Backups](docs/images/backups.png) | **Snapshots** – manual and automatic<br>![Snapshots](docs/images/vm-snapshots.png) |
-| **Share safely** – admins, permissions, limits, activity log<br>![Admins](docs/images/admins.png) | **Alerts** – problems found on your server<br>![Alerts](docs/images/alerts.png) |
-| **Storage & ISOs** – download installers onto the server<br>![Storage](docs/images/storage.png) | **Ctrl+K search** – jump to any machine or page<br>![Search](docs/images/search.png) |
+### Create a machine in a few clicks
+Pick an operating system card and a size. Linux, Windows and containers are supported; extra disks are optional.
 
+<img src="docs/images/create-vm.png" alt="Create a machine: choose an operating system and a size" width="100%">
+
+### Run and watch your machines
+Start, stop, open a console, or select several machines for bulk actions.
+
+<img src="docs/images/vm-list.png" alt="List of virtual machines and containers" width="100%">
+
+### Change hardware while it runs
+Resize CPU and memory, grow or add disks, edit network cards and speed limits.
+
+<img src="docs/images/vm-hardware-disks.png" alt="Hardware tab: resize, disks and network interfaces" width="100%">
+
+### Never lose a machine
+See which machines have a recent backup, edit schedules and retention, run a job now, protect a backup.
+
+<img src="docs/images/backups.png" alt="Backups: coverage, scheduled jobs and archives" width="100%">
+
+### Share your server safely
+Create admins, tick exactly what each may do, set limits, and read the activity log.
+
+<img src="docs/images/admins.png" alt="Admins and access with permissions and activity log" width="100%">
+
+### Know when something is wrong
+The bell lists problems found on your server, such as machines without a recent backup.
+
+<img src="docs/images/alerts.png" alt="Alerts dropdown on the dashboard" width="100%">
+
+### And more
 <table>
   <tr>
-    <td><b>Light theme</b><br><img src="docs/images/dashboard-light.png" alt="Light theme dashboard" width="520"></td>
-    <td><b>On your phone</b><br><img src="docs/images/mobile-vm-list.png" alt="Phone: machine list" width="200"> <img src="docs/images/mobile-dashboard.png" alt="Phone: dashboard" width="200"></td>
+    <td width="33%" valign="top"><a href="docs/images/vm-summary.png"><img src="docs/images/thumbs/vm-summary.png" alt="Machine summary" width="100%"></a><br><sub><b>One machine</b> – graphs, tags, notes</sub></td>
+    <td width="33%" valign="top"><a href="docs/images/vm-snapshots.png"><img src="docs/images/thumbs/vm-snapshots.png" alt="Snapshots" width="100%"></a><br><sub><b>Snapshots</b> – manual and automatic</sub></td>
+    <td width="33%" valign="top"><a href="docs/images/storage.png"><img src="docs/images/thumbs/storage.png" alt="Storage and ISOs" width="100%"></a><br><sub><b>Storage &amp; ISOs</b> – download installers to the server</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="docs/images/search.png"><img src="docs/images/thumbs/search.png" alt="Ctrl+K search" width="100%"></a><br><sub><b>Ctrl+K search</b> – jump to any machine or page</sub></td>
+    <td width="33%" valign="top"><a href="docs/images/dashboard-light.png"><img src="docs/images/thumbs/dashboard-light.png" alt="Light theme dashboard" width="100%"></a><br><sub><b>Light theme</b> – dashboard</sub></td>
+    <td width="33%" valign="top"><a href="docs/images/vm-list-light.png"><img src="docs/images/thumbs/vm-list-light.png" alt="Light theme machine list" width="100%"></a><br><sub><b>Light theme</b> – machines</sub></td>
+  </tr>
+</table>
+
+### On your phone
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/images/mobile-vm-list.png"><img src="docs/images/mobile-vm-list.png" alt="Phone: machine list" width="260"></a><br><sub>Machines</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/images/mobile-dashboard.png"><img src="docs/images/mobile-dashboard.png" alt="Phone: dashboard" width="260"></a><br><sub>Dashboard</sub></td>
   </tr>
 </table>
 
