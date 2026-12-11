@@ -11,6 +11,7 @@ npm run dev                     # http://localhost:3000  (needs a reachable Prox
 npx tsc --noEmit                # type check
 npm run build                   # production build
 ```
+No Proxmox at hand? Use the fake one in [`tools/demo-pve`](tools/demo-pve/README.md).
 The project is a single Next.js 15 app (`web/`) plus two optional parts: `ilo-gateway/` (HP iLO 3 bridge) and `relay/` (public-port relay).
 `docs/ARCHITECTURE.md` explains how the pieces fit.
 

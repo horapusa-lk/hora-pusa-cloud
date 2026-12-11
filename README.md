@@ -7,6 +7,27 @@ It runs as two small Docker containers next to your Proxmox host and talks to it
 > Built for home labs, small teams and classrooms that want a simple "cloud" on a single server, without learning every Proxmox screen.
 > Not affiliated with Proxmox Server Solutions GmbH.
 
+![Hora Pusa Cloud dashboard](docs/images/dashboard.png)
+
+## Screenshots
+
+<sub>All screenshots show made-up demo data from the built-in [demo server](tools/demo-pve/README.md). Dark and light themes, and phones, are supported.</sub>
+
+| | |
+| --- | --- |
+| **Create a machine** – pick an OS card and a size<br>![Create a machine](docs/images/create-vm.png) | **Your machines** – start, stop, console, bulk actions<br>![VM list](docs/images/vm-list.png) |
+| **One machine** – graphs, tags, notes, public access<br>![VM summary](docs/images/vm-summary.png) | **Hardware** – resize, add disks, network cards<br>![Hardware](docs/images/vm-hardware-disks.png) |
+| **Backups** – coverage, schedules, retention<br>![Backups](docs/images/backups.png) | **Snapshots** – manual and automatic<br>![Snapshots](docs/images/vm-snapshots.png) |
+| **Share safely** – admins, permissions, limits, activity log<br>![Admins](docs/images/admins.png) | **Alerts** – problems found on your server<br>![Alerts](docs/images/alerts.png) |
+| **Storage & ISOs** – download installers onto the server<br>![Storage](docs/images/storage.png) | **Ctrl+K search** – jump to any machine or page<br>![Search](docs/images/search.png) |
+
+<table>
+  <tr>
+    <td><b>Light theme</b><br><img src="docs/images/dashboard-light.png" alt="Light theme dashboard" width="520"></td>
+    <td><b>On your phone</b><br><img src="docs/images/mobile-vm-list.png" alt="Phone: machine list" width="200"> <img src="docs/images/mobile-dashboard.png" alt="Phone: dashboard" width="200"></td>
+  </tr>
+</table>
+
 ## What you get
 
 | | |
