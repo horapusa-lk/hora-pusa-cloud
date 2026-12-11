@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the images (no push)
+        run: |
+          docker build -t hora-pusa-cloud:ci ./web
+          docker build -t hora-pusa-cloud-ilo-gateway:ci ./ilo-gateway
+      - name: The image must not contain secrets or local data
+        run: |
+          docker run --rm --entrypoint sh hora-pusa-cloud:ci -c '! find /app -maxdepth 2 \( -name ".env*" -o -name "data" -o -name "*.pem" \) | grep .'
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No private keys or obvious tokens committed
+        run: |
+          ! git grep -nIE -e 'BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY' -e 'gh[pous]_[A-Za-z0-9]{30,}' -e 'AKIA[0-9A-Z]{16}' -e 'tskey-[A-Za-z0-9-]{10,}' -- . ':!docs' ':!SECURITY.md'
